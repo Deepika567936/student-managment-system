@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+
+.login-box{
+    border-radius:20px;
+    padding:25px;
+    background: linear-gradient(135deg,#667eea,#764ba2,#ff758c);
+}
+
+.login-card{
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    border:none;
+}
+
+.login-title{
+    font-weight:bold;
+    color:#764ba2;
+}
+
+.form-control{
+    border-radius:12px;
+    padding:12px;
+}
+
+.form-control:focus{
+    box-shadow:0 0 10px rgba(118,75,162,0.5);
+    border-color:#764ba2;
+}
+
+.login-btn{
+    width:100%;
+    padding:12px;
+    border-radius:15px;
+    border:none;
+    color:white;
+    font-weight:bold;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.login-btn:hover{
+    transform:scale(1.02);
+}
+
+.register-link{
+    color:#764ba2;
+}
+
+</style>
+
+
+<div class="container mt-5">
+
+  <div class="row justify-content-center">
+
+    <div class="col-md-5 col-sm-12 login-box">
+
+      <div class="card p-4 login-card">
+
+        <h3 class="text-center login-title mb-4">
+            Login Form
+        </h3>
+
+
+        <form method="POST" action="{% url 'login' %}">
+
+          {% csrf_token %}
+
+
+          <div class="mb-3">
+            {{ form.username.label }}
+            {{ form.username }}
+            <small class="text-danger">
+                {{ form.username.errors }}
+            </small>
+          </div>
+
+
+          <div class="mb-3">
+            {{ form.password.label }}
+            {{ form.password }}
+            <small class="text-danger">
+                {{ form.password.errors }}
+            </small>
+          </div>
+
+
+          <button type='submit' class="login-btn">
+              Login
+          </button>
+
+
+        </form>
+
+
+        <hr>
+
+
+        <p class="text-center">
+            Don't have an account?
+            <a href="{% url 'register' %}" 
+               class="fw-bold register-link">
+               Register
+            </a>
+        </p>
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+{% endblock %}

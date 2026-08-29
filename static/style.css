@@ -1,0 +1,34 @@
+body {
+    background-color: hsl(325, 37%, 44%);
+}
+
+.card {
+    border-radius: 15px;
+    box-shadow: 0 4px 12px lab(32.96% 52.35 37.78 / 0.599);
+}
+
+h4 {
+    font-weight: bold;
+    color: #333;
+}
+
+button {
+    border-radius: 10px;
+}
+.form-control{
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+}
+
+.form-control:focus{
+    border-color: #667eea;
+    box-shadow: 0 0 8px rgba(102,126,234,0.4);
+}
+
+label{
+    font-weight: 600;
+    color: #444;
+}
+

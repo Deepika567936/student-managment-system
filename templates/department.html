@@ -1,0 +1,285 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+body {
+    background: #f5f7fb;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.department-page {
+    padding: 35px 20px;
+}
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 5px;
+}
+
+.page-header p {
+    color: #64748b;
+    margin: 0;
+}
+
+.department-card {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    border-radius: 15px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    overflow: hidden;
+}
+
+
+/* Header */
+
+.department-header {
+    background: linear-gradient(135deg,#7c3aed,#4f46e5);
+    color: white;
+    padding: 24px 28px;
+}
+
+.department-header h4 {
+    margin: 0;
+    font-weight: 700;
+}
+
+.department-header p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    opacity: .9;
+}
+
+
+/* Body */
+
+.department-body {
+    padding: 30px;
+}
+
+
+/* Django form */
+
+.department-body p {
+    margin-bottom: 20px;
+}
+
+.department-body label {
+    display: block;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 7px;
+}
+
+.department-body input,
+.department-body select,
+.department-body textarea {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 13px;
+    border: 1px solid #dbe1ea;
+    border-radius: 8px;
+    outline: none;
+}
+
+.department-body input:focus,
+.department-body select:focus,
+.department-body textarea:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124,58,237,.10);
+}
+
+
+/* Errors */
+
+.errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 5px 0;
+    color: #dc2626;
+    font-size: 13px;
+}
+
+
+/* Buttons */
+
+.form-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.back-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid #dbe1ea;
+    color: #475569;
+    background: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-btn:hover {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.submit-btn {
+    padding: 11px 25px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg,#7c3aed,#4f46e5);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px rgba(124,58,237,.25);
+}
+
+
+/* Mobile */
+
+@media(max-width:600px) {
+
+    .department-page {
+        padding: 20px 10px;
+    }
+
+    .department-body {
+        padding: 20px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .back-btn,
+    .submit-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+}
+
+</style>
+
+
+<div class="department-page">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <h2>
+            Add Department
+        </h2>
+
+        <p>
+            Home /
+            <span style="color:#7c3aed;">
+                Department
+            </span>
+        </p>
+
+    </div>
+
+
+
+    <!-- DEPARTMENT CARD -->
+
+    <div class="department-card">
+
+
+        <!-- HEADER -->
+
+        <div class="department-header">
+
+            <h4>
+                🏢 Department Information
+            </h4>
+
+            <p>
+                Create a new department for your students.
+            </p>
+
+        </div>
+
+
+
+        <!-- FORM -->
+
+        <div class="department-body">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                {{ form.as_p }}
+
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-buttons">
+
+                    <a
+                        href="{% url 'home' %}"
+                        class="back-btn"
+                    >
+                        ← Back to Dashboard
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                    >
+                        ✓ Save Department
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- FOOTER -->
+
+    <div class="text-center text-muted mt-4 mb-3">
+
+        © 2026 Student Management System
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}
+            
