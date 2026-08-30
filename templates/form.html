@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-lg p-4"
+                 style="border-radius:20px;">
+
+                <h3 class="text-center mb-4">
+                    Student Data
+                </h3>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        {{ form.name.label }}
+                        {{ form.name }}
+                        {{ form.name.errors }}
+                    </div>
+
+
+                    <div class="mb-3">
+                        {{ form.math.label }}
+                        {{ form.math }}
+                        {{ form.math.errors }}
+                    </div>
+
+
+                    <div class="mb-3">
+                        {{ form.science.label }}
+                        {{ form.science }}
+                        {{ form.science.errors }}
+                    </div>
+
+
+                    <div class="mb-3">
+                        {{ form.english.label }}
+                        {{ form.english }}
+                        {{ form.english.errors }}
+                    </div>
+
+
+                    <div class="mb-3">
+                        {{ form.department.label }}
+                        {{ form.department }}
+                        {{ form.department.errors }}
+                    </div>
+
+
+                    <div class="mb-3">
+                        {{ form.profile.label }}
+                        {{ form.profile }}
+                        {{ form.profile.errors }}
+                    </div>
+
+
+                    <button class="btn btn-primary w-100"
+                    style="
+                    border-radius:12px;
+                    background:linear-gradient(135deg,#667eea,#764ba2);
+                    border:none;">
+                        submit
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+            
+
+    
+   
+    
+
+
+       
+

@@ -1,0 +1,1605 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<style>
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f7fb;
+    font-family: "Segoe UI", sans-serif;
+    color: #1e293b;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 260px;
+    height: 100vh;
+    background: linear-gradient(180deg, #17233c, #0f1b31);
+    color: white;
+    padding-top: 25px;
+    z-index: 1000;
+}
+
+.logo {
+    padding: 0 25px 30px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.logo-icon {
+    font-size: 30px;
+    margin-right: 10px;
+}
+
+.sidebar-menu {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.sidebar-menu li {
+    margin: 6px 10px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 18px;
+    color: #dbe4f0;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu .active {
+    background: linear-gradient(90deg, #2563eb, #3478e5);
+    color: white;
+}
+
+.menu-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 18px;
+}
+
+
+/* =========================
+   MAIN AREA
+========================= */
+
+.main-area {
+    margin-left: 260px;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   TOP BAR
+========================= */
+
+.topbar {
+    height: 70px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+}
+
+.menu-button {
+    border: none;
+    background: transparent;
+    font-size: 26px;
+    color: #334155;
+    cursor: pointer;
+}
+.welcome {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.profile-circle {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: #e2e8f0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+}
+
+
+/* =========================
+   CONTENT
+========================= */
+
+.content {
+    padding: 30px;
+}
+
+.dashboard-title {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.breadcrumb {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.breadcrumb span {
+    color: #2563eb;
+}
+
+
+/* =========================
+   STATS CARDS
+========================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+
+    padding: 22px;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+}
+
+.stat-icon {
+    width: 58px;
+    height: 58px;
+
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+.icon-blue {
+    background: #e7efff;
+    color: #2563eb;
+}
+
+.icon-green {
+    background: #e2f8eb;
+    color: #16a34a;
+}
+
+.icon-purple {
+    background: #eee8ff;
+    color: #7c3aed;
+}
+
+.icon-red {
+    background: #ffe7e9;
+    color: #dc2626;
+}
+
+.stat-title {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: 700;
+}
+/* =========================
+   STUDENT SECTION
+========================= */
+
+.student-card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.student-header {
+    padding: 20px 22px;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.student-title {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.add-btn {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: white;
+
+    padding: 10px 18px;
+    border-radius: 7px;
+
+    text-decoration: none;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(37,99,235,0.25);
+}
+
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-area {
+    padding: 22px;
+
+    display: flex;
+    gap: 15px;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.search-box {
+    flex: 1;
+}
+
+.search-box input {
+    width: 100%;
+
+    padding: 12px 16px;
+
+    border: 1px solid #dbe1ea;
+    border-radius: 7px;
+
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.10);
+}
+
+.search-btn {
+    background: #2563eb;
+    color: white;
+
+    border: none;
+
+    padding: 11px 20px;
+    border-radius: 7px;
+
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.department-btn {
+    background: #f1f5f9;
+    color: #334155;
+
+    padding: 11px 17px;
+
+    border-radius: 7px;
+
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.department-btn:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrapper {
+    overflow-x: auto;
+    padding: 0 15px 15px;
+}
+
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    min-width: 950px;
+}
+
+.student-table th {
+    background: #f8fafc;
+
+    color: #475569;
+
+    font-size: 13px;
+    text-align: left;
+
+    padding: 15px 12px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.student-table td {
+    padding: 13px 12px;
+
+    border-bottom: 1px solid #edf1f5;
+
+    font-size: 14px;
+}
+
+.student-table tbody tr {
+    transition: 0.2s;
+}
+
+.student-table tbody tr:hover {
+    background: #f8fbff;
+}
+
+
+/* =========================
+   PROFILE IMAGE
+========================= */
+
+.student-img {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 2px solid #e2e8f0;
+}
+
+
+/* =========================
+   BADGES
+========================= */
+
+.grade-badge,
+.pass-badge,
+.fail-badge {
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.grade-badge {
+    background: #e2f8eb;
+    color: #15803d;
+}
+
+.pass-badge {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.fail-badge {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.action-btn {
+    display: inline-flex !important;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 6px;
+
+    text-decoration: none;
+
+    margin-right: 5px;
+
+    color: white !important;
+
+    font-size: 18px;
+
+    transition: 0.3s;
+}
+
+.action-btn:hover {
+    color: white !important;
+    transform: translateY(-3px);
+}
+
+.view-btn {
+    background: #2563eb !important;
+}
+
+.edit-btn {
+    background: #f59e0b !important;
+}
+
+.delete-btn {
+    background: #ef4444 !important;
+}
+
+
+/* =========================
+   TABLE FOOTER
+========================= */
+
+.table-footer {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 22px;
+
+    color: #64748b;
+}
+
+.pagination-btn {
+    display: inline-block;
+
+    padding: 8px 13px;
+
+    margin-left: 5px;
+
+    border: 1px solid #dbe1ea;
+
+    border-radius: 6px;
+
+    text-decoration: none;
+
+    color: #334155;
+
+    background: white;
+}
+
+.pagination-btn:hover {
+    background: #2563eb;
+    color: white;
+}
+
+.current-page {
+    background: #2563eb;
+    color: white;
+}
+
+
+/* =========================
+   HIGHEST MARKS SECTION
+========================= */
+
+.subject-section {
+    margin-top: 30px;
+    width: 100%;
+    clear: both;
+}
+
+.subject-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+
+    width: 100%;
+}
+
+
+/* =========================
+   SUBJECT CARD
+========================= */
+
+.subject-card {
+    position: relative;
+
+    min-height: 170px;
+
+    padding: 25px;
+
+    border-radius: 16px;
+
+    color: white;
+
+    overflow: hidden;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.10);
+
+    transition: 0.35s;
+
+    animation: cardAppear 0.7s ease;
+}
+
+.subject-card:hover {
+    transform: translateY(-7px) scale(1.02);
+
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+
+/* Gradient Cards */
+
+.math-card {
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+}
+
+.science-card {
+    background: linear-gradient(
+        135deg,
+        #059669,
+        #14b8a6
+    );
+}
+
+.english-card {
+    background: linear-gradient(
+        135deg,
+        #ea580c,
+        #ec4899
+    );
+}
+
+
+/* Animated shine */
+
+.subject-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.12);
+
+    top: -80px;
+    right: -60px;
+
+    animation: floatCircle 4s ease-in-out infinite;
+}
+
+.subject-card h6 {
+    position: relative;
+
+    margin: 0 0 12px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    opacity: 0.9;
+}
+
+.subject-card h3 {
+    position: relative;
+
+    margin: 5px 0;
+
+    font-size: 34px;
+
+    font-weight: 800;
+}
+
+.subject-student {
+    position: relative;
+
+    margin-top: 12px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    opacity: 0.95;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes floatCircle {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(15px);
+    }
+
+}
+
+/* =========================
+   CLEAN PREMIUM FOOTER
+========================= */
+
+.dashboard-footer {
+    margin-top: 35px;
+    padding: 18px 25px;
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+
+    position: relative;
+    overflow: hidden;
+
+    transition: 0.3s ease;
+}
+
+
+/* Top Gradient Line */
+
+.dashboard-footer::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #7c3aed,
+        #ec4899
+    );
+}
+
+
+/* Left */
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #334155;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.footer-left::before {
+    content: "🎓";
+
+    font-size: 18px;
+}
+
+
+/* Right */
+
+.footer-right {
+    color: #94a3b8;
+
+    font-size: 13px;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.footer-right::before {
+    content: "♥";
+
+    color: #2563eb;
+}
+
+
+/* Hover */
+
+.dashboard-footer:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+}
+
+
+/* Mobile */
+
+@media(max-width: 768px) {
+
+    .dashboard-footer {
+        flex-direction: column;
+        gap: 8px;
+
+        text-align: center;
+
+        padding: 18px;
+    }
+
+}
+/* =========================
+   DEPARTMENT FILTER
+========================= */
+
+.department-filter {
+    min-width: 190px;
+    padding: 11px 16px;
+
+    border: 1px solid #dbe1ea;
+    border-radius: 8px;
+
+    background: linear-gradient(
+        135deg,
+        #f8fafc,
+        #eef2ff
+    );
+
+    color: #334155;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    outline: none;
+
+    transition: 0.3s ease;
+
+    box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+}
+
+.department-filter:hover {
+    border-color: #6366f1;
+
+    background: linear-gradient(
+        135deg,
+        #eef2ff,
+        #e0e7ff
+    );
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 12px rgba(99,102,241,0.15);
+}
+
+.department-filter:focus {
+    border-color: #4f46e5;
+
+    box-shadow:
+        0 0 0 3px rgba(79,70,229,0.12);
+
+    outline: none;
+}
+
+
+/* Mobile */
+
+@media(max-width: 768px) {
+
+    .department-filter {
+        width: 100%;
+    }
+
+}
+/* =========================
+   SIDEBAR TOGGLE
+========================= */
+
+.menu-button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 26px;
+    color: #334155;
+    transition: 0.3s;
+}
+
+.menu-button:hover {
+    color: #2563eb;
+    transform: scale(1.1);
+}
+
+/* Sidebar collapsed */
+
+.sidebar.collapsed {
+    width: 70px !important;
+}
+
+.sidebar.collapsed .logo span {
+    display: none !important;
+}
+
+.sidebar.collapsed .sidebar-menu a span {
+    display: none !important;
+}
+
+.sidebar.collapsed .sidebar-menu a {
+    justify-content: center !important;
+}
+
+.main-area.expanded {
+    margin-left: 70px !important;
+}
+
+
+</style>
+
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        <span class="logo-icon">🎓</span>
+        <span>
+            Student Management<br>
+            System
+        </span>
+    </div>
+
+    <ul class="sidebar-menu">
+
+        <li>
+            <a href="#" class="active">
+                <span class="menu-icon">🏠</span>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="#students">
+                <span class="menu-icon">👥</span>
+                <span>Students</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'inserts' %}">
+                <span class="menu-icon">➕</span>
+                <span>Add Student</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'dept' %}">
+                <span class="menu-icon">🏢</span>
+                <span>Departments</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{%url 'reports'%}">
+                <span class="menu-icon">📊</span>
+                <span>Reports</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'profile' %}">
+                <span class="menu-icon">👤</span>
+                <span>Profile</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'logout' %}">
+                <span class="menu-icon">🚪</span>
+                <span>Logout</span>
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+
+<!-- =========================
+     MAIN AREA
+========================= -->
+
+<div class="main-area">
+
+
+    <!-- =========================
+         TOP BAR
+    ========================= -->
+
+    <div class="topbar">
+
+        <div class="menu-button" onclick="toggleSidebar()">
+            ☰
+        </div>
+
+        <div class="welcome">
+
+            Welcome, Deepika
+
+            <div class="profile-circle">
+                👩🏻
+            </div>
+
+            <span>⌄</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         CONTENT
+    ========================= -->
+
+    <div class="content">
+
+
+        <h1 class="dashboard-title">
+            Dashboard
+        </h1>
+
+        <div class="breadcrumb">
+            Home / <span>Dashboard</span>
+        </div>
+
+
+        <!-- =========================
+             STATS CARDS
+        ========================= -->
+
+        <div class="stats-grid">
+
+
+            <!-- TOTAL STUDENTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-purple">
+                    👥
+                </div>
+
+                <div>
+
+                    <div class="stat-title">
+                        Total Students
+                    </div>
+
+                    <div class="stat-number">
+                        {{ total_students }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AVERAGE GPA -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-green">
+                    🎓
+                </div>
+
+                <div>
+
+                    <div class="stat-title">
+                        Average GPA
+                    </div>
+
+                    <div class="stat-number">
+                        {{ avg_gpa }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PASS STUDENTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-blue">
+                    ✓
+                </div>
+
+                <div>
+
+                    <div class="stat-title">
+                        Pass Students
+                    </div>
+
+                    <div class="stat-number">
+                        {{ pass_students }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FAIL STUDENTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-red">
+                    ✕
+                </div>
+
+                <div>
+
+                    <div class="stat-title">
+                        Fail Students
+                    </div>
+
+                    <div class="stat-number">
+                        {{ fail_students }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+        <!-- =========================
+             STUDENT SECTION
+        ========================= -->
+
+        <div class="student-card" id="students">
+
+
+            <!-- STUDENT HEADER -->
+
+            <div class="student-header">
+
+                <div class="student-title">
+                    👥 Students
+                </div>
+
+                <a href="{% url 'inserts' %}" class="add-btn">
+                    + Add Student
+                </a>
+
+            </div>
+
+
+            <!-- =========================
+                 SEARCH AREA
+            ========================= -->
+
+            <div class="search-area">
+
+                <form method="GET" class="search-box">
+
+                    <input
+                        type="text"
+                        name="query"
+                        placeholder="Search by name..."
+                        value="{{ request.GET.query|default:'' }}"
+                    >
+
+                </form>
+
+
+                <button
+                    type="submit"
+                    class="search-btn"
+                    onclick="this.previousElementSibling.submit();"
+                >
+                    🔍 Search
+                </button>
+                <form method="GET" class="department-form">
+
+    <select name="department"
+            class="department-filter"
+            onchange="this.form.submit()">
+
+        <option value="">🏢 All Departments</option>
+
+        {% for d in departments %}
+            <option value="{{ d.name }}"
+                {% if request.GET.department == d.name %}
+                    selected
+                {% endif %}>
+                {{ d.name }}
+            </option>
+        {% endfor %}
+
+    </select>
+
+</form>
+
+<a href="{% url 'dept' %}" class="department-btn">
+    + Department
+</a>
+
+
+                </div>
+
+            <!-- =========================
+                 TABLE
+            ========================= -->
+
+            <div class="table-wrapper">
+
+                <table class="student-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>PHOTO</th>
+
+                            <th>NAME</th>
+
+                            <th>DEPARTMENT</th>
+
+                            <th>TOTAL</th>
+
+                            <th>GPA</th>
+
+                            <th>GRADE</th>
+
+                            <th>STATUS</th>
+
+                            <th>RANK</th>
+
+                            <th>ACTION</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        {% for i in fetch5 %}
+
+                        <tr>
+
+
+                            <!-- ID -->
+
+                            <td>
+                                {{ i.id }}
+                            </td>
+
+
+                            <!-- PHOTO -->
+
+                            <td>
+
+                                {% if i.profile %}
+
+                                    <img
+                                        src="{{ i.profile.url }}"
+                                        class="student-img"
+                                    >
+
+                                {% else %}
+
+                                    <span>—</span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- NAME -->
+
+                            <td>
+
+                                <strong>
+                                    {{ i.name|upper }}
+                                </strong>
+
+                            </td>
+
+
+                            <!-- DEPARTMENT -->
+
+                            <td>
+                                {{ i.department.name }}
+                            </td>
+
+
+                            <!-- TOTAL -->
+
+                            <td>
+                                {{ i.total }}
+                            </td>
+
+
+                            <!-- GPA -->
+
+                            <td>
+
+                                <strong>
+                                    {{ i.gpa }}
+                                </strong>
+
+                            </td>
+
+
+                            <!-- GRADE -->
+
+                            <td>
+
+                                <span class="grade-badge">
+                                    {{ i.grade }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                {% if i.status == "Pass" %}
+
+                                    <span class="pass-badge">
+                                        Pass
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="fail-badge">
+                                        Fail
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- RANK -->
+
+                            <td>
+                                {{ forloop.counter }}
+                            </td>
+
+
+                            <!-- ACTION -->
+
+                            <td>
+
+                                <a
+                                    href="#"
+                                    class="action-btn view-btn"
+                                    title="View"
+                                >
+                                    👁
+                                </a>
+
+
+                                <a
+                                    href="{% url 'update' i.id %}"
+                                    class="action-btn edit-btn"
+                                    title="Edit"
+                                >
+                                    ✎
+                                </a>
+
+
+                                <a
+                                    href="{% url 'deletesdata' i.id %}"
+                                    class="action-btn delete-btn"
+                                    title="Delete"
+                                >
+                                    🗑
+                                </a>
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="10" class="text-center">
+
+                                No Students Found
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+            <!-- =========================
+                 TABLE FOOTER / PAGINATION
+            ========================= -->
+
+            <div class="table-footer">
+
+                <div>
+                    Showing
+
+                    {% if fetch5.paginator.count > 0 %}
+                        {{ fetch5.start_index }}
+                        to
+                        {{ fetch5.end_index }}
+                    {% else %}
+                        0
+                    {% endif %}
+
+                    entries
+                </div>
+
+
+                <div>
+
+                    {% if fetch5.has_previous %}
+
+                        <a
+                            class="pagination-btn"
+                            href="?page={{ fetch5.previous_page_number }}"
+                        >
+                            «
+                        </a>
+
+                    {% endif %}
+
+
+                    <span class="pagination-btn current-page">
+                        {{ fetch5.number }}
+                    </span>
+
+
+                    {% if fetch5.has_next %}
+
+                        <a
+                            class="pagination-btn"
+                            href="?page={{ fetch5.next_page_number }}"
+                        >
+                            »
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+        </div>
+        <!-- END STUDENT CARD -->
+
+
+        <!-- =========================
+             HIGHEST MARKS
+        ========================= -->
+
+        <div class="subject-section">
+
+            <div class="subject-grid">
+
+
+                <!-- =====================
+                     HIGHEST MATH
+                ===================== -->
+
+                <div class="subject-card math-card">
+
+                    <h6>
+                        📐 Highest Math
+                    </h6>
+
+                    <h3>
+                        {{ maximum }}
+                    </h3>
+
+                    <div class="subject-student">
+
+                        👤
+                        {% if math_student %}
+                            {{ math_student.name }}
+                        {% else %}
+                            No Student
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================
+                     HIGHEST SCIENCE
+                ===================== -->
+
+                <div class="subject-card science-card">
+
+                    <h6>
+                        🔬 Highest Science
+                    </h6>
+
+                    <h3>
+                        {{ science_max }}
+                    </h3>
+
+                    <div class="subject-student">
+
+                        👤
+                        {% if science_student %}
+                            {{ science_student.name }}
+                        {% else %}
+                            No Student
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================
+                     HIGHEST ENGLISH
+                ===================== -->
+
+                <div class="subject-card english-card">
+
+                    <h6>
+                        📖 Highest English
+                    </h6>
+
+                    <h3>
+                        {{ english_max }}
+                    </h3>
+
+                    <div class="subject-student">
+
+                        👤
+                        {% if english_student %}
+                            {{ english_student.name }}
+                        {% else %}
+                            No Student
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+        <!-- =========================
+             DASHBOARD FOOTER
+        ========================= -->
+
+        <footer class="dashboard-footer">
+
+            <div class="footer-left">
+                 Student Management System
+            </div>
+
+            <div class="footer-right">
+                
+            </div>
+
+        </footer>
+
+
+    </div>
+    <!-- END CONTENT -->
+
+
+</div>
+<!-- END MAIN AREA -->
+ 
+ <script>
+function toggleSidebar() {
+
+    document.querySelector(".sidebar").classList.toggle("collapsed");
+
+    document.querySelector(".main-area").classList.toggle("expanded");
+
+}
+</script>
+
+{% endblock %}
+
+
